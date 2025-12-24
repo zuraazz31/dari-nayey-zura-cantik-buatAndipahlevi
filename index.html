@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Before I Say I'm Sorry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Inter',sans-serif}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(180deg,#f7dfe3,#fdeff2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  background:#fff;
+  width:92%;
+  max-width:420px;
+  padding:36px 28px;
+  border-radius:26px;
+  box-shadow:0 18px 40px rgba(0,0,0,.15);
+  animation:fadeUp .6s ease;
+}
+
+h1{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+.subtitle{
+  font-size:12.5px;
+  color:#777;
+  margin-bottom:22px;
+}
+
+.progress{
+  font-size:12px;
+  color:#999;
+  margin-bottom:12px;
+}
+
+.question{
+  font-size:15px;
+  font-weight:500;
+  margin-bottom:18px;
+}
+
+.options button{
+  width:100%;
+  padding:12px 16px;
+  margin:8px 0;
+  border-radius:14px;
+  border:1px solid #eee;
+  background:#fafafa;
+  font-size:13.5px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.options button:hover{
+  background:#ff8fa3;
+  color:white;
+  border-color:#ff8fa3;
+}
+
+.center{text-align:center}
+
+.letter{
+  font-size:14px;
+  line-height:1.9;
+  color:#555;
+  white-space:pre-line;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="app"></div>
+
+<script>
+const today = new Date().toLocaleDateString("en-US",{
+  month:"long", day:"2-digit", year:"numeric"
+});
+
+const questions = [
+  {
+    q:"Where did we have our first date?",
+    o:["Blok M","December by the Bay","Cinema","Do Fun"]
+  },
+  {
+    q:"How are you feeling right now?",
+    o:["Still upset with you","A little hurt","Getting better","Not mad anymore"]
+  },
+  {
+    q:"Are you sure you will forgive me?",
+    o:["I need more time","Maybe, depends on your effort","Yes, but don't do it again","Of course, I forgive you"]
+  },
+  {
+    q:"Do you believe I'm truly sorry?",
+    o:["I'm not sure yet","I want to believe you","Yes, I can tell","I know you are"]
+  }
+];
+
+let step = -1;
+const app = document.getElementById("app");
+
+function intro(){
+  app.innerHTML = `
+    <h1>Before I Say I'm Sorry...</h1>
+    <div class="subtitle">
+      Answer these questions about us to unlock my heartfelt apology
+    </div>
+    <div class="center">
+      <button onclick="next()" style="margin-top:20px;padding:12px 26px;border-radius:999px;border:none;background:#ff8fa3;color:white;cursor:pointer">
+        Start
+      </button>
+    </div>
+  `;
+}
+
+function question(){
+  const q = questions[step];
+  app.innerHTML = `
+    <h1>Before I Say I'm Sorry...</h1>
+    <div class="subtitle">
+      Answer these questions about us to unlock my heartfelt apology
+    </div>
+    <div class="progress">Question ${step+1} of 5</div>
+    <div class="question">${q.q}</div>
+    <div class="options">
+      ${q.o.map(x=>`<button onclick="next()">${x}</button>`).join("")}
+    </div>
+  `;
+}
+
+function prepare(){
+  app.innerHTML = `
+    <div class="center">
+      <h1>another letter for u</h1>
+      <div class="subtitle">${today}</div>
+      <p style="font-size:13.5px;color:#666;line-height:1.8">
+        thank you for answering all the questions.<br>
+        this letter comes from my heart.
+      </p>
+      <button onclick="letter()" style="margin-top:20px;padding:12px 26px;border-radius:999px;border:none;background:#ff8fa3;color:white;cursor:pointer">
+        Read the letter
+      </button>
+    </div>
+  `;
+}
+
+function letter(){
+  app.innerHTML = `
+    <h1>hey, i'm sorry.</h1>
+    <div class="letter">
+kalau aku sering gabisa ngertiin kamu dari sudut pandang kamu.
+aku kebanyakan mikir cuman pake cara aku sendiri,
+sampe lupa buat mikirin perasaan kamu dan hal'detail.
+
+jujur aja, banyak salahnya emg dari aku.
+salah paham, sikap aku, cara aku ngambil keputusan.
+semuanya.
+aku minta maaf terus, mungkin kamu cape dengernya,
+but i mean it every time.
+
+aku orangnya gaenakan, sering ragu, plin plan,
+dan akhirnya malah nyakitin kamu tanpa aku sadari.
+banyak hal hal kecil yang malah aku anggap sepele
+'the details'
+tapi ternyata bikin kamu kepikiran.
+dan itu salahku.
+
+but i need u to believe me.
+even before all of this,
+i was always thinking bout u.
+u were always in my mind,
+even when i didn't show it right.
+
+jangan terlalu overthinking lagi ya.
+n don't compare yourself to anyone else.
+trust me.
+
+i choose you.
+not cause u're perfect bout everything,
+but because you're u.
+and tht's more thn enough for me.
+
+if u're mad at me, i get it.
+if u need space, i respect tht.
+i'm not running from it,
+i deserve how u feel.
+
+jst please don't question
+how i feel bout u.
+tht part has never changed.
+
+i love you.
+not jst when it's easy,
+but when it's messy n uncomfortable like ths.
+even in all my chaos,
+u're still the person my heart goes back to.
+if my heart had a place,
+it'd be with you.
+
+aku mungkin belum sepenuhnya bisa jadi orang yang kamu mau,
+tapi aku mau belajar dan bener-bener nyoba.
+i'm still here.
+i'm not goin anywhere.
+
+maaf kalo aku kebanyakan bilang sorry.
+but one thing i'll never be unsure bout is this:
+i love you.
+always. 🖤
+
+Forever yours,
+
+ur nayey ❤️
+
+I Love You
+please jangan marah lagi ya.
+    </div>
+  `;
+}
+
+function next(){
+  step++;
+  if(step === 0) return question();
+  if(step < questions.length) return question();
+  prepare();
+}
+
+intro();
+</script>
+
+</body>
+</html>
